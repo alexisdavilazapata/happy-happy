@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f0 50%, #fff0f8 100%);
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .sobre {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        
+        .sobre-back {
+            position: absolute;
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.3);
+            z-index: 1;
+        }
+        
+        .sobre-flap {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 300px solid transparent;
+            border-right: 300px solid transparent;
+            border-top: 200px solid #ff85c1;
+            top: 0;
+            left: 0;
+            transform-origin: top center;
+            transition: transform 1s ease;
+            z-index: 3;
+        }
+        
+        .sobre.abierto .sobre-flap {
+            transform: rotateX(180deg);
+        }
+        
+        .carta {
+            position: absolute;
+            width: 90%;
+            left: 5%;
+            top: 50px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transform: translateY(0);
+            transition: transform 1.5s ease;
+            z-index: 2;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .sobre.abierto .carta {
+            transform: translateY(-120px);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #ff1493;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2);
+        }
+        
+        .decoracion {
+            text-align: center;
+            font-size: 2em;
+            margin: 15px 0;
+        }
+        
+        p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1em;
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .corazones {
+            text-align: center;
+            font-size: 1.5em;
+            margin: 15px 0;
+            animation: latido 1.5s infinite;
+        }
+        
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .flores-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            font-size: 2em;
+        }
+        
+        .firma {
+            text-align: right;
+            font-style: italic;
+            color: #ff69b4;
+            margin-top: 25px;
+        }
+        
+        .confeti {
+            text-align: center;
+            font-size: 1.5em;
+            margin: 15px 0;
+        }
+        
+        .instruccion {
+            text-align: center;
+            color: #ff1493;
+            font-size: 1.2em;
+            margin-top: 20px;
+            animation: parpadeo 2s infinite;
+        }
+        
+        @keyframes parpadeo {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .sobre.abierto + .instruccion {
+            display: none;
+        }
+
+        /* Confeti */
+        .confeti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff69b4;
+            top: -10px;
+            opacity: 0;
+            z-index: 1000;
+            animation: caer 3s linear forwards;
+        }
+
+        @keyframes caer {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotateZ(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotateZ(720deg);
+            }
+        }
+
+        .control-musica {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ff1493;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+            z-index: 1001;
+            transition: transform 0.3s;
+        }
+
+        .control-musica:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sobre" id="sobre" onclick="abrirSobre()">
+            <div class="sobre-back"></div>
+            <div class="sobre-flap"></div>
+            <div class="carta">
+                <div class="decoracion">✨ 🎀 ✨</div>
+                
+                <h1>¡Feliz Cumpleaños!</h1>
+                
+                <div class="flores-container">
+                    <span>🌹</span>
+                    <span>🌷</span>
+                    <span>🌺</span>
+                    <span>🌸</span>
+                    <span>🌻</span>
+                </div>
+                
+                <div class="corazones">💕 💖 💕</div>
+                
+                <p>
+                    En este día tan especial quiero que sepas lo importante que eres en mi vida. 
+                    Tu amistad es un regalo que valoro cada día, lleno de risas, complicidad y momentos inolvidables.
+                </p>
+                
+                <div class="confeti">🎉 🎊 🎈</div>
+                
+                <p>
+                    Que este nuevo año de vida te traiga todo lo que tu corazón desea: 
+                    alegría, salud, éxito y muchas razones para sonreír.
+                </p>
+                
+                <div class="flores-container">
+                    <span>🌼</span>
+                    <span>🏵️</span>
+                    <span>💐</span>
+                    <span>🌿</span>
+                    <span>🦋</span>
+                </div>
+                
+                <p>
+                    Gracias por ser esa amiga con la que puedo contar siempre, 
+                    por tu apoyo incondicional y por hacer mi vida más bonita con tu presencia.
+                </p>
+                
+                <div class="corazones">💝 ❤️ 💗 💓 💝</div>
+                
+                <p style="font-weight: bold; color: #ff1493; font-size: 1.2em;">
+                    ¡Que cumplas muchísimos más y que este sea el inicio del mejor año de tu vida!
+                </p>
+                
+                <div class="decoracion">🎂 🍰 🧁</div>
+                
+                <div class="flores-container">
+                    <span>🌹</span>
+                    <span>💖</span>
+                    <span>🌸</span>
+                    <span>💕</span>
+                    <span>🌺</span>
+                </div>
+                
+                <p class="firma">Con todo mi cariño 💕</p>
+            </div>
+        </div>
+        <div class="instruccion">👆 Haz clic en el sobre para abrirlo 💌</div>
+    </div>
+
+    <button class="control-musica" id="musicBtn" onclick="toggleMusica()">🔇</button>
+
+    <script>
+        let musicaActiva = false;
+        let audioContext;
+        let oscillator;
+        let gainNode;
+
+        function crearConfeti() {
+            const colores = ['#ff69b4', '#ff1493', '#ffc0cb', '#ff85c1', '#ffb6c1', '#ffd700', '#87ceeb', '#98fb98'];
+            const formas = ['⭐', '💖', '🎀', '🌸', '✨', '💕', '🎉', '🎊'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confeti = document.createElement('div');
+                    const usarEmoji = Math.random() > 0.5;
+                    
+                    if (usarEmoji) {
+                        confeti.textContent = formas[Math.floor(Math.random() * formas.length)];
+                        confeti.style.fontSize = Math.random() * 20 + 15 + 'px';
+                        confeti.style.width = 'auto';
+                        confeti.style.height = 'auto';
+                        confeti.style.background = 'transparent';
+                    } else {
+                        confeti.className = 'confeti-piece';
+                        confeti.style.background = colores[Math.floor(Math.random() * colores.length)];
+                        confeti.style.width = Math.random() * 10 + 5 + 'px';
+                        confeti.style.height = Math.random() * 10 + 5 + 'px';
+                    }
+                    
+                    confeti.style.left = Math.random() * 100 + '%';
+                    confeti.style.animationDuration = Math.random() * 2 + 2 + 's';
+                    confeti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confeti.style.position = 'fixed';
+                    confeti.style.top = '-50px';
+                    confeti.style.zIndex = '1000';
+                    confeti.style.pointerEvents = 'none';
+                    
+                    document.body.appendChild(confeti);
+                    
+                    setTimeout(() => {
+                        confeti.remove();
+                    }, 4000);
+                }, i * 30);
+            }
+        }
+
+        function tocarMelodia() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            const notas = [
+                {freq: 523.25, duracion: 0.3}, // Do
+                {freq: 523.25, duracion: 0.3}, // Do
+                {freq: 587.33, duracion: 0.6}, // Re
+                {freq: 523.25, duracion: 0.6}, // Do
+                {freq: 698.46, duracion: 0.6}, // Fa
+                {freq: 659.25, duracion: 1.2}, // Mi
+            ];
+
+            let tiempoActual = audioContext.currentTime;
+
+            notas.forEach(nota => {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                
+                osc.connect(gain);
+                gain.connect(audioContext.destination);
+                
+                osc.frequency.value = nota.freq;
+                osc.type = 'sine';
+                
+                gain.gain.setValueAtTime(0.3, tiempoActual);
+                gain.gain.exponentialRampToValueAtTime(0.01, tiempoActual + nota.duracion);
+                
+                osc.start(tiempoActual);
+                osc.stop(tiempoActual + nota.duracion);
+                
+                tiempoActual += nota.duracion;
+            });
+        }
+
+        function toggleMusica() {
+            musicaActiva = !musicaActiva;
+            const btn = document.getElementById('musicBtn');
+            btn.textContent = musicaActiva ? '🔊' : '🔇';
+        }
+
+        function abrirSobre() {
+            const sobre = document.getElementById('sobre');
+            const estabaAbierto = sobre.classList.contains('abierto');
+            
+            sobre.classList.toggle('abierto');
+            
+            if (!estabaAbierto) {
+                crearConfeti();
+                if (musicaActiva) {
+                    tocarMelodia();
+                }
+            }
+        }
+    </script>
+</body>
+</html>
